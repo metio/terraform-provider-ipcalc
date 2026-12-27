@@ -37,6 +37,26 @@ func TestReverseDnsFunction(t *testing.T) {
 			ipAddress:  "2001:db8::567:89ab",
 			reverseDNS: "b.a.9.8.7.6.5.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa.",
 		},
+		"ipv6-mapped-ipv4": {
+			ipAddress:  "::ffff:1.2.3.4",
+			reverseDNS: "4.0.3.0.2.0.1.0.f.f.f.f.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa.",
+		},
+		"ipv6-mapped-ipv4-hex": {
+			ipAddress:  "::ffff:0102:0304",
+			reverseDNS: "4.0.3.0.2.0.1.0.f.f.f.f.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa.",
+		},
+		"ipv6-mapped-ipv4-uppercase": {
+			ipAddress:  "::FFFF:1.2.3.4",
+			reverseDNS: "4.0.3.0.2.0.1.0.f.f.f.f.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa.",
+		},
+		"ipv6-mapped-ipv4-zero": {
+			ipAddress:  "::ffff:0.0.0.0",
+			reverseDNS: "0.0.0.0.0.0.0.0.f.f.f.f.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa.",
+		},
+		"ipv6-compatible-ipv4": {
+			ipAddress:  "::1.2.3.4",
+			reverseDNS: "4.0.3.0.2.0.1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa.",
+		},
 	}
 	for name, testCase := range testCases {
 		t.Run(name, func(t *testing.T) {
