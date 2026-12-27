@@ -9,6 +9,7 @@ import (
 	"context"
 	"fmt"
 	"net"
+	"strings"
 
 	"github.com/hashicorp/terraform-plugin-framework/function"
 )
@@ -28,7 +29,7 @@ func (f *ReverseDnsFunction) Metadata(_ context.Context, _ function.MetadataRequ
 func (f *ReverseDnsFunction) Definition(_ context.Context, _ function.DefinitionRequest, response *function.DefinitionResponse) {
 	response.Definition = function.Definition{
 		Summary:     "Calculate the reverse DNS name of an IP address",
-		Description: "Accepts both IPv4 and IPv6 addresses and outputs their reverse DNS entry.",
+		Description: "Accepts both IPv4 and IPv6 addresses and outputs their reverse DNS entry: the in-addr.arpa. name for an IPv4 address and the nibble ip6.arpa. name for an IPv6 address. An IPv6 address that embeds an IPv4 address, such as the IPv4-mapped ::ffff:192.0.2.1, gets its ip6.arpa. name; pass the dotted IPv4 form for the in-addr.arpa. name.",
 
 		Parameters: []function.Parameter{
 			function.StringParameter{
@@ -52,11 +53,13 @@ func (f *ReverseDnsFunction) Run(ctx context.Context, request function.RunReques
 		return
 	}
 
+	// The textual form decides the family. net.IP.To4 also unmaps
+	// ::ffff:a.b.c.d, which is an IPv6 address with its own ip6.arpa. name.
 	var result string
-	if ipv4 := ipAddress.To4(); ipv4 != nil {
-		result = ReverseDNSIPv4(ipv4.String())
-	} else {
+	if strings.Contains(input, ":") {
 		result = ReverseDNSIPv6(ipAddress)
+	} else {
+		result = ReverseDNSIPv4(ipAddress.To4().String())
 	}
 
 	response.Error = function.ConcatFuncErrors(response.Error, response.Result.Set(ctx, result))
