@@ -8,7 +8,7 @@ description: |-
 
 # function: reverse_dns
 
-Accepts both IPv4 and IPv6 addresses and outputs their reverse DNS entry.
+Accepts both IPv4 and IPv6 addresses and outputs their reverse DNS entry: the in-addr.arpa. name for an IPv4 address and the nibble ip6.arpa. name for an IPv6 address. An IPv6 address that embeds an IPv4 address, such as the IPv4-mapped ::ffff:192.0.2.1, gets its ip6.arpa. name; pass the dotted IPv4 form for the in-addr.arpa. name.
 
 ## Example Usage
 
